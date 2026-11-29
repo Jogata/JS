@@ -1170,6 +1170,7 @@
       }
     
       .service-card {
+        max-width: 285px;
         display: inline-block;
         margin: 0 auto;
         overflow: hidden;
@@ -1535,11 +1536,23 @@
         width: 100%;
         height: 100%;
         background-image: url("./assets/images-grilli/testimonial-bg.jpg");
-        clip-path: url("#mask-1");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        /* clip-path: url("#mask-1"); */
         /* clip-path: url("#mask-2"); */
         /* clip-path: url("#mask-3"); */
         /* clip-path: url("#mask-4"); */
         z-index: -1;
+      }
+
+      @media screen and (min-width: 1400px) {
+        .testi::after {
+          clip-path: url("#mask-1");
+          /* clip-path: url("#mask-2"); */
+          /* clip-path: url("#mask-3"); */
+          /* clip-path: url("#mask-4"); */
+        }
       }
     
       /* .testi .quote {
@@ -1668,11 +1681,14 @@
       }
       
       .features .section-title {
-        margin-block-end: 40px;
+        /* margin-block-end: 40px; */
+        margin-block-end: 2.5rem;
       }
     
       .feature-card {
-        padding: 30px 20px 40px;
+        display: grid;
+        /* padding: 30px 20px 40px; */
+        padding: 2rem 6% 2.5rem;
       }
     
       .feature-item:nth-child(2n+1) .feature-card {
@@ -1712,6 +1728,8 @@
     
       .event-card {
         position: relative;
+        max-width: 440px;
+        margin: 0 auto;
         display: grid;
         grid-template-rows: auto 1fr;
         height: 100%;
@@ -1775,7 +1793,37 @@
       }
       
       footer {
+        position: relative;
+        /* background-image: url("./assets/images-grilli/footer-bg.jpg"); */
+      }
+      
+      .footer::after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        content: "";
+        max-width: 1600px;
+        height: 100%;
+        margin: auto;
         background-image: url("./assets/images-grilli/footer-bg.jpg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        /* clip-path: url("#mask-1"); */
+        /* clip-path: url("#mask-2"); */
+        /* clip-path: url("#mask-3"); */
+        /* clip-path: url("#mask-4"); */
+        z-index: -1;
+      }
+
+      @media screen and (min-width: 1400px) {
+        .footer::after {
+          clip-path: url("#mask-1");
+          /* clip-path: url("#mask-2"); */
+          /* clip-path: url("#mask-3"); */
+          /* clip-path: url("#mask-4"); */
+        }
       }
       
       .footer-top {
@@ -2576,6 +2624,7 @@
           /* max-width: 90vw; */
           height: 120%;
           /* border: 1px solid red; */
+          z-index: -1;
         }
     
         .features .shape {
@@ -2924,227 +2973,6 @@
     /* text-align: left; */
   }
 }
-    </style>
-    <style>
-      :root {
-        --primary-color: #f0a13a;
-        --background-color: #0d0d0d;
-        --header-background-color: #080808;
-        --text-light: #767268;
-        --white: #ffffff;
-        --max-width: 1200px;
-        --header-font: "Roboto Condensed", sans-serif;
-      }
-        
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-    
-      ul {
-        list-style: none;
-      }
-    
-      a {
-        display: inline-block;
-        text-decoration: none;
-      }
-    
-      button {
-        cursor: pointer;
-      }
-    
-      button, 
-      input {
-        font-family: inherit;
-        border: 0px solid transparent;
-        outline: 1px solid transparent;
-        background-color: transparent;
-      }
-      
-      input:focus-visible, 
-      button:focus-visible, 
-      a:focus-visible {
-        outline: 1px solid #999;
-      }
-    
-      img {
-        width: 100%;
-      }
-        
-      body {
-        font-family: Georgia, serif;
-        background-color: var(--background-color);
-      }
-    
-      .section-container {
-        max-width: var(--max-width);
-        margin: auto;
-        padding: 5rem 2%;
-      }
-    
-      .section-header {
-        margin-bottom: 1rem;
-        color: var(--white);
-        font-size: 2rem;
-        font-weight: 600;
-        font-family: var(--header-font);
-        line-height: 2.75rem;
-      }
-    
-      .choose-card {
-        max-width: 800px;
-        height: 100%;
-        margin: 0 auto;
-        display: flex;
-        border-radius: 1rem;
-        border: 2px solid rgba(255, 255, 255, 0.1);
-        overflow: hidden;
-      }
-      
-      .choose-card-content {
-        display: flex;
-        flex-direction: column;
-        padding: 1.5rem;
-        background-color: var(--primary-color);
-      }
-    
-      .card-content-header {
-        margin-bottom: 2rem;
-      }
-      
-      .choose-card-content p {
-        margin-bottom: 1rem;
-        font-size: 1.5rem;
-        font-weight: 800;
-        font-family: var(--header-font);
-        color: var(--background-color);
-      }
-      
-      .choose-card-content a {
-        color: var(--background-color);
-      }
-    
-      .choose-card-content a span {
-        margin-left: 0.5rem;
-      }
-    
-      .choose-card-content a span i {
-        transform: rotate(45deg);
-      }
-      
-      .choose-card-content h4 {
-        margin-top: auto;
-        font-size: 8rem;
-        font-weight: 800;
-        color: var(--background-color);
-        opacity: 0.5;
-      }
-    
-      @media (width < 880px) {
-        .choose-card {
-          flex-direction: column;
-        }
-    
-        .choose-card-content {
-          gap: 1rem 10%;
-          flex-wrap: wrap;
-          flex-direction: row;
-          align-items: center;
-          justify-content: space-between;
-          background-color: transparent;
-        }
-    
-        .card-content-header {
-          margin-bottom: 0;
-        }
-    
-        .choose-card-content p {
-          color: var(--primary-color);
-        }
-    
-        .choose-card-content a {
-          color: var(--white);
-        }
-    
-        .choose-card-content h4 {
-          margin-top: 0;
-          color: var(--white);
-        }
-      }
-    
-      @media (width < 880px) {
-        .choose-card-content h4 {
-          font-size: 13vw;
-        }
-      }
-      
-      .choose-card img {
-        margin-top: auto;
-      }
-      
-      /* ================================================================================= */
-      .slider {
-        margin-top: 2rem;
-      }
-    
-      .slider .control {
-        margin-top: 2rem;
-        text-align: center;
-      }
-    
-      .slider button {
-        color: var(--white);
-        font-size: 0px;
-        border-radius: 50%;
-        border: 1px solid black;
-        background-color: var(--text-dark);
-      }
-    
-      button#prev {
-        padding: 0.45rem 0.5rem 0.45rem 0.7rem;
-      }
-    
-      button#next {
-        padding: 0.45rem 0.7rem 0.45rem 0.5rem;
-      }
-    
-      .slider button i {
-        font-size: 2rem;
-      }
-    
-      .slider-track {
-        display: flex;
-        overflow: hidden;
-      }
-    
-      .slide {
-        position: absolute;
-        width: 100%;
-        flex-shrink: 0;
-        transform: translateX(100%);
-      }
-      
-      .relative {
-        position: relative;
-      }
-      
-      .current {
-        transform: translate(0);
-        transition: transform 300ms;
-        z-index: 1;
-      }
-    
-      .next {
-        transform: translate(100%);
-        transition: transform 300ms;
-      }
-      
-      .prev {
-        transform: translate(-100%);
-        transition: transform 300ms;
-      }
     </style>
   </head>
   <body>
@@ -4003,7 +3831,8 @@
       </section>
 
       <!-- <section class="section testi text-center has-bg-image" aria-label="Testimonials"> -->
-      <section class="section testi text-center has-bg-image" aria-labelledby="testi-label">
+      <!-- <section class="section testi text-center has-bg-image" aria-labelledby="testi-label"> -->
+      <section class="section testi text-center" aria-labelledby="testi-label">
         <div class="container">
 
           <h2 id="testi-label" class="sr-only">Testimonials</h2>
@@ -4345,7 +4174,8 @@
         
     </main>
 
-    <footer class="footer section has-bg-image text-center">
+    <!-- <footer class="footer section has-bg-image text-center"> -->
+    <footer class="footer section text-center">
       <div class="container">
     
         <div class="footer-top grid-list">
@@ -5066,7 +4896,7 @@
           </script>
         </div>
       </section>
-      <section class="section-container" id="slider-with-transform">
+      <section class="section-container" id="slider-with-transform" style="display: none;">
         <div class="choose-header">
           <h2 class="section-header">CHOOSE YOUR FAVORITE MOTORCYCLE</h2>
           <div class="border"></div>
