@@ -3113,6 +3113,53 @@
         color: var(--extra-light);
       }
     </style>
+    <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 200px;
+      height: 80px;
+      background: #d7d7d7;
+      border-radius: 3rem;
+      padding: 0.4rem;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .colored-circle {
+      background: #e02a5e;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .white-circle {
+      border-radius: 50%;
+      background: #fff;
+      width: 45px;
+      height: 45px;
+    }
+    .active {
+      background: #505050;
+      margin-left: auto;
+    }
+    .colored-bg {
+      background: #e02a5e;
+    }
+    </style>
   </head>
   <body>
     <!-- <nav class="nav-text-separated">
@@ -5420,6 +5467,22 @@
           </div>
         </div>
       </section>
+      <div class="body">
+        <div class="container">
+          <div class="colored-circle">
+            <div class="white-circle"></div>
+          </div>
+        </div>
+        <script>
+          const BUTTON_CONTAINER = document.querySelector(".body .container");
+          const COLORED_CIRCLE = document.querySelector(".colored-circle");
+          
+          BUTTON_CONTAINER.addEventListener("click", () => {
+            document.body.classList.toggle("colored-bg");
+            COLORED_CIRCLE.classList.toggle("active");
+          })
+        </script>
+      </div>
     </div>
         
     <!-- <h1>URLSearchParams in JavaScript - Constructing Query Strings</h1> -->
