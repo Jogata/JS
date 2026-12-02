@@ -3707,14 +3707,14 @@
           </div>
 
           <figure class="about-banner">
-            <div class="badge has-before">
+            <div class="badge has-before parallax-item">
               <img src="./assets/images-grilli/badge-2.png" width="133" height="134" loading="lazy" alt="">
             </div>
 
             <!-- <img src="./assets/images-grilli/about-banner.jpg" width="570" height="570" loading="lazy" alt="about banner" class="w-100"> -->
-            <img src="./assets/images-grilli/about-banner.jpg" width="570" height="570" loading="lazy" alt="" class="w-100">
+            <img src="./assets/images-grilli/about-banner.jpg" width="570" height="570" loading="lazy" alt="" class="w-100 parallax-item">
 
-            <div class="abs-img abs-img-1 has-before">
+            <div class="abs-img abs-img-1 has-before parallax-item">
               <img src="./assets/images-grilli/about-abs-image.jpg" width="285" height="285" loading="lazy" alt="" class="w-100">
             </div>
 
@@ -3728,6 +3728,34 @@
 
         </div>
       </section>
+      <script>
+        const aboutSection = document.getElementById("about");
+        const parallaxItems = document.querySelectorAll(".parallax-item");
+        console.log(parallaxItems);
+        console.log(aboutSection);
+        
+        let x, y;
+        
+        aboutSection.addEventListener("mousemove", function (event) {
+          console.log(event.clientX);
+          // console.log(aboutSection.getBoundingClientRect);
+          // console.log(aboutSection.innerHeight);
+          // console.log(x, y);
+        
+          x = (event.clientX / aboutSection.getBoundingClientRect().width * 10) - 5;
+          y = (event.clientY / aboutSection.getBoundingClientRect().height * 10) - 5;
+        
+          x = x - (x * 2);
+          y = y - (y * 2);
+        
+          for (let i = 0, len = parallaxItems.length; i < len; i++) {
+            x = x * 2;
+            y = y * 2;
+            parallaxItems[i].style.transform = `translate3d(${x}px, ${y}px, 0px)`;
+          }
+        
+        });
+      </script>
 
       <section class="special-dish text-center" aria-labelledby="dish-label">
 
@@ -5248,7 +5276,7 @@
         });
         }
       </script>
-      <section class="banner">
+      <section class="banner" style="display: none;">
         <div class="banner-wrapper">
           <div class="banner-card">
             <img src="./images/banner-1.jpg" alt="banner" />
