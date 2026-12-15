@@ -382,7 +382,7 @@
       }
       
       img {
-        max-width: 100px;
+        /* max-width: 100px; */
       }
     
       .container {
@@ -462,7 +462,11 @@
       }
     
       .card-banner {
+        position: absolute;
+        width: 100%;
+        height: 100%;
         background: var(--silver-chalice);
+        z-index: -1;
       }
     
       :is(.popular, .blog) .section-subtitle {
@@ -556,6 +560,7 @@
     
       .header .container {
         display: flex;
+        gap: 1rem 3rem;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
@@ -679,10 +684,12 @@
         /* gap: 30px; */
         gap: 2rem;
         flex-wrap: wrap;
+        justify-content: space-between;
       }
     
       .destination-card {
         position: relative;
+        width: 100%;
         border-radius: var(--radius-6);
         overflow: hidden;
       }
@@ -706,11 +713,13 @@
       }
     
       .destination-card .card-content {
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        padding: 30px;
+        /* position: absolute; */
+        position: relative;
+        /* left: 0; */
+        /* bottom: 0; */
+        /* width: 100%; */
+        /* padding: 30px; */
+        padding: 4rem 10%;
         z-index: 1;
       }
     
@@ -1031,12 +1040,15 @@
           align-items: center;
         }
 
-        .destination-list>li {
-          width: calc(33.33% - 20px);
+        .destination-list > li {
+          /* display: grid; */
+          /* width: calc(33.33% - 20px); */
+          width: calc(33.33% - 2rem);
         }
     
         .destination-list .w-50 {
-          width: calc(50% - 20px);
+          /* width: calc(50% - 20px); */
+          width: calc(50% - 1rem);
         }
 
         .footer {
@@ -1082,16 +1094,20 @@
     
         .navbar {
           all: unset;
-          flex-grow: 1;
+          /* flex-grow: 1; */
           display: flex;
+          gap: 1rem 2rem;
+          flex-wrap: wrap;
           align-items: center;
+          justify-content: space-between;
         }
     
         .navbar-list {
           margin-bottom: 0;
-          margin-inline: auto;
+          /* margin-inline: auto; */
           display: flex;
-          gap: 30px;
+          /* gap: 30px; */
+          gap: 2rem;
           align-items: center;
         }
     
@@ -1113,7 +1129,9 @@
         .shape {
           display: block;
           position: absolute;
+          max-width: 50px;
           animation: rotate 8s linear infinite;
+          z-index: -1;
         }
     
         .shape-1 {
@@ -1161,6 +1179,32 @@
 
         .footer-top {
           grid-template-columns: 1fr 1fr 1fr 2fr;
+        }
+      }
+      
+      @media (min-width: 1200px) {
+        :root {
+          --fs-1: 6rem;
+        }
+    
+        .container {
+          max-width: 1150px;
+        }
+
+        .header .container {
+          max-width: 1600px;
+        }
+    
+        :is(.popular, .blog) .card-content {
+          padding: 30px;
+        }
+    
+        .navbar-list {
+          gap: 50px;
+        }
+    
+        .about .container {
+          grid-template-columns: 0.7fr 1fr;
         }
       }
     </style>
