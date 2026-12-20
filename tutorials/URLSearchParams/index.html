@@ -628,8 +628,10 @@
       }
     
       .hero {
+        /* max-width: 1600px; */
+        /* margin: auto; */
         background-image: 
-          url("./assets/images-tourest/hero-bg-bottom.png") 
+          url("./assets/images-tourest/hero-bg-bottom.png"), 
             url("./assets/images-tourest/hero-bg-top.png");
         background-position: bottom left, top right;
         background-repeat: no-repeat, no-repeat;
@@ -1159,8 +1161,12 @@
         }
 
         .hero {
-          position: relative;
+          /* position: relative; */
           min-height: 680px;
+        }
+
+        .hero .container {
+          position: relative;
         }
     
         .hero-title,
@@ -1185,11 +1191,13 @@
           top: 20%;
           right: 50px;
           animation-delay: 0.25s;
+          z-index: 1;
         }
     
         .shape-3 {
           left: 40%;
-          bottom: 20%;
+          /* bottom: 20%; */
+          bottom: 0;
           animation-delay: 0.5s;
         }
     
@@ -1248,6 +1256,75 @@
         .about .container {
           grid-template-columns: 0.7fr 1fr;
         }
+      }
+    </style>
+    <style>
+      .home-slider {
+        position: relative;
+        padding-bottom: 4rem;
+        overflow: hidden;
+        z-index: 2;
+      }
+    
+      .slider-track {
+        display: flex;
+      }
+      
+      .home-article {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        flex-shrink: 0;
+        transform: translateX(100%);
+        /* opacity: 0; */
+      }
+    
+      #relative {
+        position: relative;
+      }
+    
+      .current {
+        transform: translate(0);
+        /* transition: transform 300ms; */
+        transition: transform 300ms, 
+                      opacity 300ms;
+        /* opacity: 1; */
+        /* z-index: 1; */
+      }
+    
+      .left {
+        transform: translateX(-100%);
+        transition: transform 300ms;
+      }
+    
+      .right {
+        transform: translateX(100%);
+        transition: transform 300ms;
+      }
+    
+      .pagination {
+        text-align: center;
+      }
+      
+      .page-button {
+        aspect-ratio: 1;
+        margin: 0.5rem;
+        padding: 0.4em 0.72em;
+        color: var(--white-color);
+        font-size: var(--normal-font-size);
+        font-weight: var(--font-semi-bold);
+        /* background-color: transparent; */
+        filter: drop-shadow(1px 1px #000);
+        /* transition: color 0.4s, background-color 0.4s; */
+        transition: color 0.4s, border-color 0.4s;
+        /* border: 1px solid; */
+        /* opacity: 1; */
+      }
+      
+      .page-button.active {
+        color: var(--black-color);
+        /* background-color: var(--white-color); */
+        border: 1px solid;
       }
     </style>
   </head>
