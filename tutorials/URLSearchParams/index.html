@@ -2860,6 +2860,24 @@
           </div>
         </div>
       </div>
+      <script>
+        const banner = document.querySelector(".banner-wrapper");
+        
+        Array.from(banner.children).forEach((item) => {
+          const duplicateNode = item.cloneNode(true);
+          duplicateNode.setAttribute("aria-hidden", true);
+          banner.appendChild(duplicateNode);
+        });
+      
+        const width = banner.scrollWidth;
+        banner.style.width = `${width}px`;
+      
+        window.addEventListener("resize", () => {
+          banner.style.width = "auto";
+          const width = banner.scrollWidth;
+          banner.style.width = `${width}px`;
+        })
+      </script>
     </section>
 
     <script>
