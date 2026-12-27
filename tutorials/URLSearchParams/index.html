@@ -1258,78 +1258,6 @@
         }
       }
     </style>
-    <style>
-    .banner {
-      max-width: var(--max-width);
-      margin: auto;
-      padding: 5vw 5%;
-      color: black;
-      overflow: hidden;
-    }
-    
-    .banner-wrapper {
-      display: flex;
-      gap: 1rem;
-      animation: scroll 45s linear infinite;
-    }
-    
-    @keyframes scroll {
-      to {
-        transform: translateX(calc(-50% - 0.5rem));
-      }
-    }
-    
-    .banner-wrapper:hover {
-      animation-play-state: paused;
-    }
-
-    .banner-card {
-      isolation: isolate;
-      position: relative;
-      max-width: 300px;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    
-    .banner-content {
-      position: absolute;
-      padding: 1rem;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      transform: translateY(100%);
-      background-image: 
-        linear-gradient(
-          to bottom,
-          rgba(0, 0, 0, 0.2),
-          rgba(0, 0, 0, 0.8)
-        );
-      transition: transform 300ms;
-      z-index: 1;
-    }
-    
-    .banner-card:hover .banner-content {
-      transform: translateY(0);
-    }
-    
-    .banner-content h4 {
-      color: var(--white);
-      font-size: 1.5rem;
-      font-weight: 400;
-      font-family: var(--header-font);
-    }
-    
-    .banner-ratings {
-      margin-bottom: 0.5rem;
-      display: flex;
-      gap: 6px;
-      color: goldenrod;
-    }
-    
-    .banner-content p {
-      color: var(--extra-light);
-    }
-  </style>
   </head>
   <body>
     <header class="header">
@@ -2789,7 +2717,7 @@
         }
       </script>
     </div>
-    <section class="banner">
+    <section class="banner" style="display: none;">
       <div class="banner-wrapper">
         <div class="banner-card">
           <img src="./images/banner-1.jpg" alt="banner" />
@@ -2951,6 +2879,44 @@
         })
       </script>
     </section>
+
+    <div>
+    <div style="text-decoration: line-through; color: #000;">
+      <ul>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+        <li>4</li>
+        <li>5</li>
+      </ul>
+    </div>
+    <section aria-roledescription="carousel" aria-label="Featured products">
+      <button type="button" aria-controls="slide-items">Previous</button>
+      <button type="button" aria-controls="slide-items">Next</button>
+    
+      <div id="slide-items">
+        <div role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <!-- Slide 1 content -->
+        </div>
+        <div role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
+          <!-- Slide 2 content -->
+        </div>
+      </div>
+    </section>
+    <section aria-roledescription="carousel" aria-label="Featured products">
+      <div role="tablist" aria-label="Choose slide to display">
+        <button type="button" role="tab" aria-selected="true" aria-controls="slide-1">Slide 1</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="slide-2">Slide 2</button>
+      </div>
+    
+      <div id="slide-1" role="tabpanel" aria-roledescription="slide" aria-label="1 of 2">
+        <!-- Slide 1 content -->
+      </div>
+      <div id="slide-2" role="tabpanel" aria-roledescription="slide" aria-label="2 of 2" hidden>
+        <!-- Slide 2 content -->
+      </div>
+    </section>
+    </div>
 
     <script>
           const handleLogin = (e) => {
