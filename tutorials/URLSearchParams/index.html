@@ -3024,9 +3024,70 @@
         <span class="label-2 text-center span">Book A Table</span>
       </a>
     
+      <script>
+        // const heroSlider = document.querySelector(".hero-slider");
+        const heroSlides = document.querySelectorAll(".hero-slider .slider-item");
+        const heroSliderPrevBtn = document.querySelector(".prev");
+        const heroSliderNextBtn = document.querySelector(".next");
+        
+        let currentSlideIndex = 0;
+        let currentActiveSlide = heroSlides[currentSlideIndex];
+      
+        heroSliderPrevBtn.addEventListener("click", slidePrev);
+        heroSliderNextBtn.addEventListener("click", slideNext);
+        
+        function updateSlider() {
+          currentActiveSlide.classList.remove("active");
+          const newActiveSlide = heroSlides[currentSlideIndex];
+          newActiveSlide.classList.add("active");
+          currentActiveSlide = newActiveSlide;
+        }
+      
+        function slidePrev() {
+          if (currentSlideIndex <= 0) {
+            currentSlideIndex = heroSlides.length - 1;
+          } else {
+            currentSlideIndex--;
+          }
+        
+          updateSlider();
+        }
+        
+        function slideNext() {
+          if (currentSlideIndex >= heroSlides.length - 1) {
+            currentSlideIndex = 0;
+          } else {
+            currentSlideIndex++;
+          }
+        
+          updateSlider();
+        }
+      
+        const heroSlider = document.querySelector(".hero-slider");
+        let autoSlideInterval;
+        
+        heroSlider.addEventListener("mouseover", function () {
+          clearInterval(autoSlideInterval);
+        });
+        
+        // heroSlider.addEventListener("mouseout", autoSlide);
+        
+        // window.addEventListener("load", autoSlide);
+      
+        function autoSlide() {
+          autoSlideInterval = setInterval(function () {
+            slideNext();
+          }, 7000);
+        }
+        
+        // const test1 = document.querySelector(".prev");
+        // test1.addEventListener("click", (e) => {
+        //   console.log(e.target);
+        // })
+      </script>
     </section>
 
-    <section style="height: 100vh; background-color: burlywood; padding-top: 2rem;">
+    <section style="height: 100vh; background-color: burlywood; padding-top: 2rem;" id="test">
       <nav>
         <ul id="test-nav">
           <li>
